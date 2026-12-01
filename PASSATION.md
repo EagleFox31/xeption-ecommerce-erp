@@ -49,3 +49,44 @@ Compte GitHub rétabli. Repo **public** créé et poussé : https://github.com/E
 - 8 commits, branche `main`, 921 fichiers. About : site https://www.xeptionetwork.shop ; topics : react, typescript, supabase, ecommerce, erp, vite.
 - Re-scan secrets sur tout l'historique avant push : rien (zéro JWT/service_role/host interne, aucun `.env` traqué).
 - Aucun workflow CI (volontaire). Verrou levé : plus rien en attente.
+
+## 2026-12-01 16:01 — Polissage métadonnées + README (post-publication)
+
+Repo déjà public et poussé (voir entrée précédente). Retouches de finition :
+
+- **About GitHub** (appliqué en ligne via `gh repo edit`, pas de commit) :
+  - description réécrite : « Plateforme web pour une boutique tech au Cameroun : boutique e-commerce, ERP staff et Studio créateur réunis dans une même app — reprise d'appareils (Smart Troc), gestion catalogue et back-office. React 18, TypeScript, Supabase (Postgres/RLS, Edge Functions). » (accent « créateur » rétabli + vrai pitch) ;
+  - topics portés à 14 : ecommerce, erp, react, typescript, vite, supabase, postgresql, edge-functions, row-level-security, deno, tailwindcss, react-router, single-page-app, cameroon.
+- **README** : chiffres clés vérifiés contre le repo réel (git ls-files + wc). Tout exact SAUF le nombre d'Edge Functions → corrigé **28 → 27** (FR + EN). Comptages réels : ~102 080 lignes TS/TSX, 27 fonctions déployables (hors `_shared`), 177 migrations, 85 fichiers de test.
+
+### Verrou / à faire
+- La correction README (28→27) est **en local, non commitée, non poussée** → le repo public affiche encore « 28 » tant que `git commit` + `git push origin main` ne sont pas faits (en attente du feu vert user).
+- Côté **portfolio** (`jlawrynn-portfolio`, repo séparé, branche `chore/cloudflare-hosting`) : section « Featured open-source project » ajoutée au README avec lien vers xeption-ecommerce-erp — **non commitée** elle aussi. README portfolio jugé « patchwork » (statut/sécurité en double, 2 tons, email perso en clair) : réécriture au standard Xeption proposée mais pas faite.
+
+## 2026-12-01 16:13 — README refondu façon xeption237 (hero + captures)
+
+Découverte : il existe un **2e repo public** du même projet, `EagleFox31/xeption237`
+(https://github.com/EagleFox31/xeption237), avec un README « XEPTION Network » soigné (hero centré,
+badges, **vraies captures** `docs/readme/*.jpg`, anglais). Le user veut que la **vitrine**
+(`xeption-ecommerce-erp`) adopte **la même présentation**.
+
+Fait dans `xeption-showcase` (non commité) :
+- **5 captures** récupérées depuis xeption237 (`raw.githubusercontent.com/.../docs/readme/*.jpg`) →
+  copiées dans `docs/readme/` de la vitrine (home, product, shop, tracking, troc-zone ; JPEG ~1355×931).
+- **README.md entièrement réécrit** façon xeption237 : hero `XEPTION Network` + 3 badges (dont License MIT),
+  nav, bannière home cliquable (lien prod), tableau « Product views » (4 captures), « Main capabilities »,
+  « Architecture » (ASCII + 4 décisions structurantes), « Stack », bloc stats ASCII, « Development »
+  (clone `xeption-ecommerce-erp`, commandes **réelles** de la vitrine : build/build:full, test,
+  test:integration, test:coverage, db:status/verify/inventory), « Scope and limits », « License MIT ».
+  Remplace l'ancien README FR bilingue. **Anglais mono**.
+- Divergences volontaires vs xeption237 (vitrine ≠ prod) : licence **MIT** (pas « proprietary/AgenStudio »),
+  disclaimer **snapshot vitrine** + placeholders `.env.example`, URL de clone = `xeption-ecommerce-erp`,
+  pas de section « Repository origin » (Gemini template) — faux pour l'historique git neuf de la vitrine.
+- Vérifs : `grep -nE 'Ã|â€|Â'` → **0** (UTF-8 propre). Scripts annoncés tous présents dans `package.json`
+  (Playwright, ExcelJS, qrcode confirmés en deps).
+
+### Verrou / à faire (cumulé)
+- **Tout est en local, non commité, non poussé** : `README.md`, `PASSATION.md`, `docs/readme/*.jpg`
+  (5 nouveaux fichiers). Le repo public affiche encore l'ancien README bilingue + « 28 ». Commit+push
+  en attente du feu vert user.
+- Portfolio : section « Featured » toujours non commitée (voir entrée précédente).
