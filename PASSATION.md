@@ -42,3 +42,10 @@ gh repo create EagleFox31/xeption-ecommerce-erp --public --source . --remote ori
 - **Avant de pousser** : refaire une passe `git log -p | Select-String 'eyJ|service_role|workers.dev/[a-z]'` au cas où, et re-vérifier qu'aucun `.env` réel n'a glissé.
 - Le repo **n'a aucun workflow GitHub Actions** (volontaire) : pas de CI à surveiller, pas de facturation.
 - Ne **pas** synchroniser avec le repo privé : c'est un instantané, pas un miroir. Une mise à jour = refaire un scrub + nouveau snapshot.
+
+## 2026-12-01 — Publié
+
+Compte GitHub rétabli. Repo **public** créé et poussé : https://github.com/EagleFox31/xeption-ecommerce-erp
+- 8 commits, branche `main`, 921 fichiers. About : site https://www.xeptionetwork.shop ; topics : react, typescript, supabase, ecommerce, erp, vite.
+- Re-scan secrets sur tout l'historique avant push : rien (zéro JWT/service_role/host interne, aucun `.env` traqué).
+- Aucun workflow CI (volontaire). Verrou levé : plus rien en attente.
